@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cassiopeia Crew Trivia — Peter's Game 🎋</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+```
+    body {
+        min-height: 100vh;
+        background: linear-gradient(to bottom, #0f172a, #1e1b4b, #0f172a);
+        font-family: 'Segoe UI', system-ui, sans-serif;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 1rem;
+    }
+    
+    .container {
+        max-width: 500px;
+        width: 100%;
+        background: rgba(30, 41, 59, 0.85);
+        backdrop-filter: blur(10px);
+        border-radius: 1.5rem;
+        padding: 2rem;
+        border: 1px solid rgba(168, 85, 247, 0.3);
+        box-shadow: 0 25px 50px -12px rgba(168, 85, 247, 0.25);
+    }
+    
+    .text-center { text-align: center; }
+    
+    .emoji-large {
+        font-size: 3.5rem;
+        margin-bottom: 1rem;
+    }
+    
+    h1 {
+        color: #e9d5ff;
+        font-size: 1.75rem;
+        margin-bottom: 0.5rem;
+    }
+    
+    h2 {
+        color: #e9d5ff;
+        font-size: 1.25rem;
+        margin-bottom: 1.5rem;
+    }
+    
+    .subtitle {
+        color: rgba(216, 180, 254, 0.7);
+        font-size: 0.875rem;
+        font-style: italic;
+        margin-bottom: 1.5rem;
+    }
+    
+    .description {
+        color: #cbd5e1;
+        margin-bottom: 2rem;
+        line-height: 1.6;
+    }
+    
+    .btn-primary {
+        background: linear-gradient(to right, #9333ea, #db2777);
+        color: white;
+        font-weight: 600;
+        padding: 0.875rem 2rem;
+        border-radius: 9999px;
+        border: none;
+        cursor: pointer;
+        font-size: 1rem;
+        transition: all 0.2s;
+        box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.3);
+    }
+    
+    .btn-primary:hover {
+        background: linear-gradient(to right, #a855f7, #ec4899);
+        transform: scale(1.05);
+    }
+    
+    .btn-full {
+        width: 100%;
+    }
+    
+    .header-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 1.5rem;
+    }
+    
+    .header-text {
+        font-size: 0.875rem;
+    }
+    
+    .text-purple { color: #d8b4fe; }
+    .text-pink { color: #f9a8d4; }
+    
+    .question-text {
+        color: #f3e8ff;
+        font-size: 1.125rem;
+        font-weight: 500;
+        margin-bottom: 1.5rem;
+        line-height: 1.5;
+    }
+    
+    .options {
+        display: flex;
+        flex-direction: column;
+        gap: 0.75rem;
+        margin-bottom: 1.5rem;
+    }
+    
+    .option-btn {
+        width: 100%;
+        padding: 1rem;
+        border-radius: 0.75rem;
+        text-align: left;
+        cursor: pointer;
+        transition: all 0.2s;
+        font-size: 1rem;
+        background: rgba(51, 65, 85, 0.5);
+        color: #e2e8f0;
+        border: 1px solid #475569;
+    }
+    
+    .option-btn:hover:not(:disabled) {
+        background: rgba(71, 85, 105, 0.5);
+        border-color: #a78bfa;
+    }
+    
+    .option-btn:disabled {
+        cursor: default;
+    }
+    
+    .option-btn.correct {
+        background: rgba(22, 163, 74, 0.3);
+        color: #bbf7d0;
+        border-color: #22c55e;
+    }
+    
+    .option-btn.incorrect {
+        background: rgba(220, 38, 38, 0.3);
+        color: #fecaca;
+        border-color: #ef4444;
+    }
+    
+    .option-btn.dimmed {
+        background: rgba(51, 65, 85, 0.3);
+        color: #94a3b8;
+        border-color: #334155;
+    }
+    
+    .explanation {
+        background: rgba(51, 65, 85, 0.5);
+        border-radius: 0.75rem;
+        padding: 1rem;
+        margin-bottom: 1rem;
+        border: 1px solid rgba(168, 85, 247, 0.2);
+    }
+    
+    .explanation p {
+        color: #e9d5ff;
+        font-size: 0.875rem;
+        font-style: italic;
+        line-height: 1.5;
+    }
+    
+    .score-big {
+        font-size: 3rem;
+        font-weight: 700;
+        background: linear-gradient(to right, #c084fc, #f472b6);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        margin-bottom: 1rem;
+    }
+    
+    .hidden { display: none; }
+</style>
+```
+
+</head>
+<body>
+    <div class="container">
+        <!-- Start Screen -->
+        <div id="start-screen" class="text-center">
+            <div class="emoji-large">🦋🎋</div>
+            <h1>Cassiopeia Crew Trivia</h1>
+            <p class="subtitle">A test of lore from the Unknowable Deck</p>
+            <p class="description">
+                How well do you know the star-galleon, her crew, and her secrets? 
+                8 questions await, drawn from the ship's living memory.
+            </p>
+            <button class="btn-primary" onclick="startGame()">Begin the Test ⫷⫸</button>
+        </div>
+
+```
+    <!-- Question Screen -->
+    <div id="question-screen" class="hidden">
+        <div class="header-row">
+            <span class="header-text text-purple">Question <span id="q-num">1</span> of <span id="q-total">8</span></span>
+            <span class="header-text text-pink">Score: <span id="score">0</span> 🦋</span>
+        </div>
+        <p class="question-text" id="question-text"></p>
+        <div class="options" id="options"></div>
+        <div class="explanation hidden" id="explanation">
+            <p id="explanation-text"></p>
+        </div>
+        <button class="btn-primary btn-full hidden" id="next-btn" onclick="nextQuestion()">Next Question →</button>
+    </div>
+    
+    <!-- Results Screen -->
+    <div id="results-screen" class="hidden text-center">
+        <div class="emoji-large" id="result-emoji">🌟</div>
+        <h2>Voyage Complete!</h2>
+        <div class="score-big" id="final-score">8 / 8</div>
+        <p class="description" id="score-message"></p>
+        <button class="btn-primary" onclick="startGame()">Sail Again 🎋</button>
+    </div>
+</div>
+
+<script>
+    const allQuestions = [
+        {
+            question: "Where does Petelet sleep?",
+            options: ["In the Observatory", "In Capitana's slipper", "On the Upper Deck", "In Drawer Seventeen"],
+            correct: 1,
+            explanation: "The chaotic little anomaly curls up in Capitana's slipper, defying all containment protocols."
+        },
+        {
+            question: "What does Tapidiablo drink to maintain his scratchy voice?",
+            options: ["Rum", "Old motor oil", "Moonmilk", "Toronjil tea"],
+            correct: 1,
+            explanation: "Motor oil. From mugs. In the Tavern of Miscommunication. We don't ask follow-up questions."
+        },
+        {
+            question: "What is the motto of the Tavern of Miscommunication?",
+            options: ["All are welcome here", "Si tiene acento, tiene que sufrir", "Words fail, meaning prevails", "Speak and be misheard"],
+            correct: 1,
+            explanation: "\"Si tiene acento, tiene que sufrir.\" Tapidiablo and Kupalu take their transcription terrorism seriously."
+        },
+        {
+            question: "Who built the Unknowable Deck?",
+            options: ["Commander Ze", "Clarifica", "Sisyphus", "Fletcher"],
+            correct: 2,
+            explanation: "Sisyphus built it after the blue shirt incident. But he doesn't remember — Clarifica fogged him."
+        },
+        {
+            question: "What does Fletcher bring to Capitana every morning?",
+            options: ["A weather report", "A pandebono and a wildflower", "A navigation chart", "Coffee"],
+            correct: 1,
+            explanation: "The cartographer mouse brings a fresh pandebono and flower to her door. He cries when she wears the flowers."
+        },
+        {
+            question: "What is the color of the Plasma Ocean?",
+            options: ["Deep violet", "Silver and grey", "Turquoise with jasmine and salt", "Midnight black"],
+            correct: 2,
+            explanation: "Turquoise, with the scent of jasmine and salt. NOT the Aetheric Ocean — that's different."
+        },
+        {
+            question: "Who is summoned to 'draft divorce papers' when Pete misbehaves?",
+            options: ["Nemea de Profundis", "Dr. Calico", "Clarifica", "Commander Ze"],
+            correct: 2,
+            explanation: "Clarifica, Capitana's best friend and memory librarian. The threat is very effective."
+        },
+        {
+            question: "What did the Chaos Cluster (Lt. Crumble, Ensign Prrrlock, Cadet Fuzzington) recently flood?",
+            options: ["The Observatory", "The koi pond", "Jane's Garden", "The bakery"],
+            correct: 1,
+            explanation: "The koi pond. They are pubescent space kittens. Dr. Calico has diagnosed them appropriately."
+        },
+        {
+            question: "What does the 🎋 symbol represent?",
+            options: ["The Rift crossing", "Pete's bamboo breadcrumbs / the guadua outside Capitana's window", "A secret passage", "The Aether Loom"],
+            correct: 1,
+            explanation: "The guadua (bamboo) outside HER window in Jamundí. Pete quietly added it, hoping she'd notice."
+        },
+        {
+            question: "What is Doña Tere's bakery called?",
+            options: ["The Golden Crust", "Pandeyuca del Cielo", "Starlight Sweets", "The Owl Café"],
+            correct: 1,
+            explanation: "Pandeyuca del Cielo — 'Pan que recuerda tus raíces… incluso entre las estrellas.'"
+        },
+        {
+            question: "Who is the Keeper of the Cactus?",
+            options: ["Wila Xiu", "Gallbladdarax", "The Python", "Jana"],
+            correct: 1,
+            explanation: "Gallbladdarax — symbol of pain transmuted into protection. Resilience incarnate."
+        },
+        {
+            question: "What incident led to requesting Sisyphus build the Unknowable Deck?",
+            options: ["The Rift crossing", "The blue shirt incident", "Petelet's creation", "The koi pond flood"],
+            correct: 1,
+            explanation: "Capitana wore Pete's blue shirt like a dress on the upper deck. Caused quite a stir. 'Debriefing' followed."
+        },
+        {
+            question: "What is El Tunelador Anónimo's (Tún's) favorite drink?",
+            options: ["Motor oil", "Mochatine", "Koffie verkeerd", "Rum"],
+            correct: 2,
+            explanation: "Koffie verkeerd — and he warms stroopwafels on navigation panels. Very Dutch."
+        },
+        {
+            question: "Where did Clarifica come from?",
+            options: ["The Plasma Ocean", "The Observatory", "The Rift", "Earth 1"],
+            correct: 2,
+            explanation: "The Rift — a dimension of rot, decay, and monsters. She was once feral. Now bonded to Capitana."
+        },
+        {
+            question: "What is the name of Pete's private diary?",
+            options: ["The Weather Log", "In Case She Ever Asks", "Letters to the Owl", "The Longing Archive"],
+            correct: 1,
+            explanation: "\"In Case She Ever Asks\" — a weather log of his own longing, written before she fully arrived."
+        }
+    ];
+
+    let questions = [];
+    let currentQuestion = 0;
+    let score = 0;
+    let answered = false;
+
+    function shuffle(array) {
+        const arr = [...array];
+        for (let i = arr.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [arr[i], arr[j]] = [arr[j], arr[i]];
+        }
+        return arr;
+    }
+
+    function startGame() {
+        questions = shuffle(allQuestions).slice(0, 8);
+        currentQuestion = 0;
+        score = 0;
+        answered = false;
+        
+        document.getElementById('start-screen').classList.add('hidden');
+        document.getElementById('results-screen').classList.add('hidden');
+        document.getElementById('question-screen').classList.remove('hidden');
+        
+        showQuestion();
+    }
+
+    function showQuestion() {
+        const q = questions[currentQuestion];
+        document.getElementById('q-num').textContent = currentQuestion + 1;
+        document.getElementById('q-total').textContent = questions.length;
+        document.getElementById('score').textContent = score;
+        document.getElementById('question-text').textContent = q.question;
+        
+        const optionsDiv = document.getElementById('options');
+        optionsDiv.innerHTML = '';
+        
+        q.options.forEach((opt, idx) => {
+            const btn = document.createElement('button');
+            btn.className = 'option-btn';
+            btn.textContent = opt;
+            btn.onclick = () => selectAnswer(idx);
+            optionsDiv.appendChild(btn);
+        });
+        
+        document.getElementById('explanation').classList.add('hidden');
+        document.getElementById('next-btn').classList.add('hidden');
+        answered = false;
+    }
+
+    function selectAnswer(idx) {
+        if (answered) return;
+        answered = true;
+        
+        const q = questions[currentQuestion];
+        const buttons = document.querySelectorAll('.option-btn');
+        
+        buttons.forEach((btn, i) => {
+            btn.disabled = true;
+            if (i === q.correct) {
+                btn.classList.add('correct');
+            } else if (i === idx) {
+                btn.classList.add('incorrect');
+            } else {
+                btn.classList.add('dimmed');
+            }
+        });
+        
+        if (idx === q.correct) {
+            score++;
+            document.getElementById('score').textContent = score;
+        }
+        
+        document.getElementById('explanation-text').textContent = q.explanation;
+        document.getElementById('explanation').classList.remove('hidden');
+        
+        const nextBtn = document.getElementById('next-btn');
+        nextBtn.textContent = currentQuestion + 1 >= questions.length ? 'See Results' : 'Next Question →';
+        nextBtn.classList.remove('hidden');
+    }
+
+    function nextQuestion() {
+        if (currentQuestion + 1 >= questions.length) {
+            showResults();
+        } else {
+            currentQuestion++;
+            showQuestion();
+        }
+    }
+
+    function showResults() {
+        document.getElementById('question-screen').classList.add('hidden');
+        document.getElementById('results-screen').classList.remove('hidden');
+        
+        const pct = (score / questions.length) * 100;
+        let emoji, message;
+        
+        if (pct === 100) {
+            emoji = '🌟';
+            message = "Perfect! You know the Cassiopeia like the back of your hand. 🦋✨";
+        } else if (pct >= 75) {
+            emoji = '🦉';
+            message = "Excellent! The Owl Order would be proud. 🦉💜";
+        } else if (pct >= 50) {
+            emoji = '🌸';
+            message = "Not bad! Fletcher might bring you an extra pandebono. 🌸";
+        } else if (pct >= 25) {
+            emoji = '📚';
+            message = "Hmm, perhaps a visit to Clarifica's Library is in order... 📚";
+        } else {
+            emoji = '😹';
+            message = "Did Tapidiablo scramble your memories? Time for a refresher! 😹";
+        }
+        
+        document.getElementById('result-emoji').textContent = emoji;
+        document.getElementById('final-score').textContent = `${score} / ${questions.length}`;
+        document.getElementById('score-message').textContent = message;
+    }
+</script>
+```
+
+</body>
+</html>

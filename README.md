@@ -1,2 +1,0 @@
-# Peter-s-Game-
-Trivia 
